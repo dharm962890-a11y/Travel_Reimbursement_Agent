@@ -1,0 +1,24 @@
+FROM python:3.11-slim
+
+WORKDIR /workspace
+
+# Install system dependencies needed for python packages
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy backend codebase
+COPY app/ ./app
+COPY .env .env
+
+# Expose port
+EXPOSE 8000
+
+# Set environment path and run server
+ENV PYTHONPATH=/workspace
+CMD ["python", "app/main.py"]

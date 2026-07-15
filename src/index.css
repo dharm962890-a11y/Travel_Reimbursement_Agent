@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#0b0c16] text-gray-100 font-sans antialiased overflow-x-hidden;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(79, 104, 243, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(147, 51, 234, 0.1) 0px, transparent 50%),
+      radial-gradient(at 50% 50%, rgba(20, 24, 61, 0.5) 0px, transparent 100%);
+    background-attachment: fixed;
+  }
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(17, 20, 44, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(22, 28, 62, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: rgba(26, 34, 76, 0.6);
+  border-color: rgba(79, 104, 243, 0.25);
+  box-shadow: 0 10px 30px -10px rgba(79, 104, 243, 0.25);
+  transform: translateY(-2px);
+}
+
+.glass-card-no-hover {
+  background: rgba(22, 28, 62, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Glowing Elements */
+.glow-border-primary {
+  position: relative;
+}
+.glow-border-primary::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(90deg, #4f68f3, #9333ea, #06b6d4);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0.3;
+  transition: opacity 0.3s;
+}
+.glow-border-primary:hover::after {
+  opacity: 0.7;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(11, 12, 22, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(79, 104, 243, 0.3);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 104, 243, 0.6);
+}
+
+/* Timeline Customization */
+.timeline-item-active::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 36px;
+  bottom: -20px;
+  width: 2px;
+  background: linear-gradient(to bottom, #4f68f3, rgba(79, 104, 243, 0.1));
+}
+
+/* Pulse animation for running agent nodes */
+@keyframes nodePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0px rgba(79, 104, 243, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(79, 104, 243, 0);
+  }
+}
+
+.node-pulse-active {
+  animation: nodePulse 2s infinite;
+  border-color: #4f68f3 !important;
+}
+
+/* Gauge Chart Animation */
+.gauge-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: gaugeFill 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes gaugeFill {
+  to {
+    stroke-dashoffset: var(--target-offset);
+  }
+}
